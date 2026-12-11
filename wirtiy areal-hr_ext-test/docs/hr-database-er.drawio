@@ -1,0 +1,269 @@
+<mxfile host="app.diagrams.net" modified="2026-12-08T10:33:00.000Z" agent="Grok" version="22.1.0" type="device">
+  <diagram id="hr-er-diagram" name="HR System ER Diagram">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ==================== ORGANIZATIONS ==================== -->
+        <mxCell id="org" value="organizations" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="240" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="org_id" value="PK  id : BIGSERIAL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="org">
+          <mxGeometry y="30" width="240" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="org_name" value="name : VARCHAR(255) NOT NULL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="org">
+          <mxGeometry y="54" width="240" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="org_comment" value="comment : TEXT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="org">
+          <mxGeometry y="78" width="240" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="org_created" value="created_at : TIMESTAMP" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="org">
+          <mxGeometry y="102" width="240" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="org_updated" value="updated_at : TIMESTAMP" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="org">
+          <mxGeometry y="126" width="240" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== DEPARTMENTS ==================== -->
+        <mxCell id="dept" value="departments" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="360" y="40" width="280" height="198" as="geometry"/>
+        </mxCell>
+        <mxCell id="dept_id" value="PK  id : BIGSERIAL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="dept">
+          <mxGeometry y="30" width="280" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="dept_org" value="FK  organization_id → organizations" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="dept">
+          <mxGeometry y="54" width="280" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="dept_parent" value="FK  parent_id → departments (nullable)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="dept">
+          <mxGeometry y="78" width="280" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="dept_name" value="name : VARCHAR(255) NOT NULL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="dept">
+          <mxGeometry y="102" width="280" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="dept_comment" value="comment : TEXT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="dept">
+          <mxGeometry y="126" width="280" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="dept_created" value="created_at : TIMESTAMP" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="dept">
+          <mxGeometry y="150" width="280" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="dept_updated" value="updated_at : TIMESTAMP" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="dept">
+          <mxGeometry y="174" width="280" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== POSITIONS ==================== -->
+        <mxCell id="pos" value="positions" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="720" y="40" width="220" height="126" as="geometry"/>
+        </mxCell>
+        <mxCell id="pos_id" value="PK  id : BIGSERIAL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="pos">
+          <mxGeometry y="30" width="220" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="pos_name" value="name : VARCHAR(255) NOT NULL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="pos">
+          <mxGeometry y="54" width="220" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="pos_created" value="created_at : TIMESTAMP" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="pos">
+          <mxGeometry y="78" width="220" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="pos_updated" value="updated_at : TIMESTAMP" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="pos">
+          <mxGeometry y="102" width="220" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== EMPLOYEES ==================== -->
+        <mxCell id="emp" value="employees" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="280" width="300" height="390" as="geometry"/>
+        </mxCell>
+        <mxCell id="emp_id" value="PK  id : BIGSERIAL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="emp">
+          <mxGeometry y="30" width="300" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="emp_last" value="last_name : VARCHAR(100) NOT NULL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="emp">
+          <mxGeometry y="54" width="300" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="emp_first" value="first_name : VARCHAR(100) NOT NULL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="emp">
+          <mxGeometry y="78" width="300" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="emp_middle" value="middle_name : VARCHAR(100)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="emp">
+          <mxGeometry y="102" width="300" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="emp_birth" value="birth_date : DATE" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="emp">
+          <mxGeometry y="126" width="300" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="emp_ps" value="passport_series : VARCHAR(10)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="emp">
+          <mxGeometry y="150" width="300" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="emp_pn" value="passport_number : VARCHAR(20)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="emp">
+          <mxGeometry y="174" width="300" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="emp_pid" value="passport_issue_date : DATE" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="emp">
+          <mxGeometry y="198" width="300" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="emp_psc" value="passport_subdivision_code : VARCHAR(20)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="emp">
+          <mxGeometry y="222" width="300" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="emp_pib" value="passport_issued_by : VARCHAR(255)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="emp">
+          <mxGeometry y="246" width="300" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="emp_ar" value="address_region : VARCHAR(100)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="emp">
+          <mxGeometry y="270" width="300" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="emp_al" value="address_locality : VARCHAR(100)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="emp">
+          <mxGeometry y="294" width="300" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="emp_as" value="address_street : VARCHAR(150)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="emp">
+          <mxGeometry y="318" width="300" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="emp_ah" value="address_house : VARCHAR(20)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="emp">
+          <mxGeometry y="342" width="300" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="emp_ab" value="address_building : VARCHAR(20)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="emp">
+          <mxGeometry y="366" width="300" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== FILES ==================== -->
+        <mxCell id="files" value="files" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="400" y="280" width="240" height="174" as="geometry"/>
+        </mxCell>
+        <mxCell id="files_id" value="PK  id : BIGSERIAL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="files">
+          <mxGeometry y="30" width="240" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="files_name" value="name : VARCHAR(255) NOT NULL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="files">
+          <mxGeometry y="54" width="240" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="files_path" value="path : VARCHAR(500) NOT NULL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="files">
+          <mxGeometry y="78" width="240" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="files_mime" value="mime_type : VARCHAR(100)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="files">
+          <mxGeometry y="102" width="240" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="files_size" value="size : BIGINT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="files">
+          <mxGeometry y="126" width="240" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="files_created" value="created_at : TIMESTAMP" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="files">
+          <mxGeometry y="150" width="240" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== EMPLOYEE_FILES ==================== -->
+        <mxCell id="empf" value="employee_files" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="400" y="500" width="260" height="126" as="geometry"/>
+        </mxCell>
+        <mxCell id="empf_id" value="PK  id : BIGSERIAL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="empf">
+          <mxGeometry y="30" width="260" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="empf_emp" value="FK  employee_id → employees" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="empf">
+          <mxGeometry y="54" width="260" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="empf_file" value="FK  file_id → files" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="empf">
+          <mxGeometry y="78" width="260" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="empf_type" value="type : VARCHAR(50)  (passport_scan)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="empf">
+          <mxGeometry y="102" width="260" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== EMPLOYMENT_OPERATIONS ==================== -->
+        <mxCell id="ops" value="employment_operations" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="720" y="220" width="320" height="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="ops_id" value="PK  id : BIGSERIAL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="ops">
+          <mxGeometry y="30" width="320" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="ops_emp" value="FK  employee_id → employees" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="ops">
+          <mxGeometry y="54" width="320" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="ops_type" value="operation_type : VARCHAR(50) NOT NULL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="ops">
+          <mxGeometry y="78" width="320" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="ops_date" value="operation_date : DATE NOT NULL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="ops">
+          <mxGeometry y="102" width="320" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="ops_dept" value="FK  department_id → departments (nullable)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="ops">
+          <mxGeometry y="126" width="320" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="ops_pos" value="FK  position_id → positions (nullable)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="ops">
+          <mxGeometry y="150" width="320" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="ops_salary" value="salary : DECIMAL(12,2) (nullable)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="ops">
+          <mxGeometry y="174" width="320" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="ops_comment" value="comment : TEXT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="ops">
+          <mxGeometry y="198" width="320" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="ops_created" value="created_at : TIMESTAMP" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="ops">
+          <mxGeometry y="222" width="320" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="ops_by" value="created_by : BIGINT (nullable)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="ops">
+          <mxGeometry y="246" width="320" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== CHANGE_HISTORY ==================== -->
+        <mxCell id="hist" value="change_history" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="40" width="300" height="198" as="geometry"/>
+        </mxCell>
+        <mxCell id="hist_id" value="PK  id : BIGSERIAL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="hist">
+          <mxGeometry y="30" width="300" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="hist_at" value="changed_at : TIMESTAMP NOT NULL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="hist">
+          <mxGeometry y="54" width="300" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="hist_by" value="changed_by : BIGINT (nullable)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="hist">
+          <mxGeometry y="78" width="300" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="hist_type" value="object_type : VARCHAR(50) NOT NULL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="hist">
+          <mxGeometry y="102" width="300" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="hist_oid" value="object_id : BIGINT NOT NULL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="hist">
+          <mxGeometry y="126" width="300" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="hist_fields" value="changed_fields : JSONB" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=12;" vertex="1" parent="hist">
+          <mxGeometry y="150" width="300" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="hist_note" value="(organization / department / position /&#xa;employee / employment_operation)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=11;fontColor=#666666;" vertex="1" parent="hist">
+          <mxGeometry y="174" width="300" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== RELATIONSHIPS ==================== -->
+
+        <!-- organizations → departments -->
+        <mxCell id="rel1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;startArrow=ERone;endFill=0;startFill=0;strokeWidth=2;" edge="1" parent="1" source="org" target="dept">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- departments → departments (self) -->
+        <mxCell id="rel2" value="parent" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;startArrow=ERone;endFill=0;startFill=0;strokeWidth=1;dashed=1;" edge="1" parent="1" source="dept" target="dept">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="500" y="20" as="sourcePoint"/>
+            <mxPoint x="550" y="20" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="500" y="20"/>
+              <mxPoint x="550" y="20"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- employees → employee_files -->
+        <mxCell id="rel3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;startArrow=ERone;endFill=0;startFill=0;strokeWidth=2;" edge="1" parent="1" source="emp" target="empf">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- files → employee_files -->
+        <mxCell id="rel4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;startArrow=ERone;endFill=0;startFill=0;strokeWidth=2;" edge="1" parent="1" source="files" target="empf">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- employees → employment_operations -->
+        <mxCell id="rel5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;startArrow=ERone;endFill=0;startFill=0;strokeWidth=2;" edge="1" parent="1" source="emp" target="ops">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- departments → employment_operations -->
+        <mxCell id="rel6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;startArrow=ERone;endFill=0;startFill=0;strokeWidth=1;dashed=1;" edge="1" parent="1" source="dept" target="ops">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- positions → employment_operations -->
+        <mxCell id="rel7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;startArrow=ERone;endFill=0;startFill=0;strokeWidth=1;dashed=1;" edge="1" parent="1" source="pos" target="ops">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
